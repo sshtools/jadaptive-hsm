@@ -34,7 +34,7 @@ public class JcaHardwareKeyProvider implements HardwareKeyProvider {
 	private Provider provider;
 	private KeyPair keyPair;
 
-	public JcaHardwareKeyProvider(int keySize, String keyLabel, String providerName, String keystoreType,
+	JcaHardwareKeyProvider(int keySize, String keyLabel, String providerName, String keystoreType,
 			String keystorePath, String keystorePassword, boolean createIfMissing) {
 		this.keySize = keySize;
 		this.keyLabel = keyLabel;

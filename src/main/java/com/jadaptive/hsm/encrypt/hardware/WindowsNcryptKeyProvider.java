@@ -1,6 +1,6 @@
 package com.jadaptive.hsm.encrypt.hardware;
 
-public class WindowsNcryptKeyProvider extends AbstractJnaHardwareKeyProvider {
+class WindowsNcryptKeyProvider extends AbstractJnaHardwareKeyProvider {
 
 	public WindowsNcryptKeyProvider(int keySize, String keyLabel) {
 		super(keySize, keyLabel);

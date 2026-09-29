@@ -38,7 +38,7 @@ import java.nio.charset.StandardCharsets;
  * an exception is thrown and the caller ({@link HardwareKeyProviderFactory}) will log the
  * reason and fall back to an alternative provider.
  */
-public class MacFfmSecureEnclaveKeyProvider implements HardwareKeyProvider {
+class MacFfmSecureEnclaveKeyProvider implements HardwareKeyProvider {
 
     private static final String PROVIDER_TAG = "macos-ffm-secure-enclave";
     private static final String DEFAULT_LABEL = "Jadaptive Hardware Encryption";

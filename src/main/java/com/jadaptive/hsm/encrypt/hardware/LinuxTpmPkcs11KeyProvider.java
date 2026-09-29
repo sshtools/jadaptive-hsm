@@ -1,6 +1,6 @@
 package com.jadaptive.hsm.encrypt.hardware;
 
-public class LinuxTpmPkcs11KeyProvider extends AbstractJnaHardwareKeyProvider {
+class LinuxTpmPkcs11KeyProvider extends AbstractJnaHardwareKeyProvider {
 
 	public LinuxTpmPkcs11KeyProvider(int keySize, String keyLabel) {
 		super(keySize, keyLabel);

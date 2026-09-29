@@ -16,7 +16,7 @@ import com.sun.jna.platform.mac.CoreFoundation.CFMutableDictionaryRef;
 import com.sun.jna.platform.mac.CoreFoundation.CFStringRef;
 import com.sun.jna.platform.mac.CoreFoundation.CFTypeRef;
 
-public class MacSecureEnclaveKeyProvider implements HardwareKeyProvider {
+class MacSecureEnclaveKeyProvider implements HardwareKeyProvider {
 
 	private static final String PROVIDER_NAME = "macos-secure-enclave";
 	private static final String DEFAULT_LABEL = "Jadaptive Hardware Encryption";

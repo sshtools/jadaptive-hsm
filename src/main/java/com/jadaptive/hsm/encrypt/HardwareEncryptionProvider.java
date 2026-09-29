@@ -2,9 +2,8 @@ package com.jadaptive.hsm.encrypt;
 
 import com.jadaptive.hsm.encrypt.hardware.HardwareKeyProvider;
 import com.jadaptive.hsm.encrypt.hardware.HardwareKeyProviderFactory;
-public class HardwareEncryptionProvider extends BaseEnvelopeEncryptionProvider {
+public final class HardwareEncryptionProvider extends BaseEnvelopeEncryptionProvider {
 
-	private final boolean enabled;
 	private final int keySize;
 	private final String keyLabel;
 	private final String pkcs11Config;
@@ -14,14 +13,13 @@ public class HardwareEncryptionProvider extends BaseEnvelopeEncryptionProvider {
 	private final String keystorePassword;
 	private final boolean createIfMissing;
 	private final String nativeBackend;
-	private HardwareKeyProvider hardwareKeyProvider;
+	private final HardwareKeyProvider hardwareKeyProvider;
 
 	public HardwareEncryptionProvider() {
 		this(new Builder());
 	}
 
 	private HardwareEncryptionProvider(Builder builder) {
-		this.enabled = builder.enabled;
 		this.keySize = builder.keySize;
 		this.keyLabel = builder.keyLabel;
 		this.pkcs11Config = builder.pkcs11Config;
@@ -31,6 +29,23 @@ public class HardwareEncryptionProvider extends BaseEnvelopeEncryptionProvider {
 		this.keystorePassword = builder.keystorePassword;
 		this.createIfMissing = builder.createIfMissing;
 		this.nativeBackend = builder.nativeBackend;
+		
+		HardwareKeyProvider provider = HardwareKeyProviderFactory.create(
+				keySize,
+				keyLabel,
+				pkcs11Config,
+				jcaProvider,
+				keystoreType,
+				keystorePath,
+				keystorePassword,
+				createIfMissing,
+				nativeBackend);
+		try {
+			provider.init();
+		} catch (Exception e) {
+			throw new IllegalStateException("Failed to initialize hardware key provider", e);
+		}
+		this.hardwareKeyProvider = provider;
 	}
 
 	public static Builder builder() {
@@ -42,25 +57,6 @@ public class HardwareEncryptionProvider extends BaseEnvelopeEncryptionProvider {
 		return 10;
 	}
 
-	@Override
-	public void init() throws Exception {
-		if (!enabled) {
-			throw new IllegalArgumentException("Hardware encryption disabled.");
-		}
-
-		HardwareKeyProvider provider = HardwareKeyProviderFactory.create(
-				keySize,
-				keyLabel,
-				pkcs11Config,
-				jcaProvider,
-				keystoreType,
-				keystorePath,
-				keystorePassword,
-				createIfMissing,
-				nativeBackend);
-		provider.init();
-		this.hardwareKeyProvider = provider;
-	}
 
 	@Override
 	protected byte[] encryptKey(byte[] key) throws Exception {
@@ -80,8 +76,7 @@ public class HardwareEncryptionProvider extends BaseEnvelopeEncryptionProvider {
 		throw new UnsupportedOperationException("Hardware keys are non-exportable.");
 	}
 
-	public static class Builder {
-		private boolean enabled = true;
+	public final static class Builder {
 		private int keySize = 2048;
 		private String keyLabel = "jadaptive-hsm-key";
 		private String pkcs11Config = "";
@@ -91,11 +86,6 @@ public class HardwareEncryptionProvider extends BaseEnvelopeEncryptionProvider {
 		private String keystorePassword = "";
 		private boolean createIfMissing = true;
 		private String nativeBackend = "";
-
-		public Builder setEnabled(boolean enabled) {
-			this.enabled = enabled;
-			return this;
-		}
 
 		public Builder setKeySize(int keySize) {
 			this.keySize = keySize;

@@ -53,6 +53,8 @@ public final class HardwareKeyProviderFactory {
 		case "macos":
 		case "security":
 			return new JcaHardwareKeyProvider(keySize, keyLabel, "Apple", "KeychainStore", "", "", createIfMissing);
+		case "linux":
+			return new LinuxTpmPkcs11KeyProvider(keySize, keyLabel);
 		default:
 			throw new IllegalArgumentException("Unsupported native backend: " + nativeBackend);
 		}

@@ -17,7 +17,7 @@ import javax.crypto.Cipher;
 
 import com.jadaptive.hsm.crypto.SelfSignedCertificateGenerator;
 
-public class Pkcs11HardwareKeyProvider implements HardwareKeyProvider {
+class Pkcs11HardwareKeyProvider implements HardwareKeyProvider {
 
 	private final int keySize;
 	private final String keyLabel;

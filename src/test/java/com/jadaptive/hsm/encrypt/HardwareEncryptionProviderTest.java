@@ -10,9 +10,9 @@ public class HardwareEncryptionProviderTest {
 
 	@Test
 	public void hardwareKeyIsNonExportable() throws Exception {
-		HardwareEncryptionProvider provider = new HardwareEncryptionProvider();
+		HardwareEncryptionProvider provider;
 		try {
-			provider.init();
+			provider = new HardwareEncryptionProvider();
 		} catch (IllegalArgumentException ex) {
 			Assumptions.assumeTrue(false, "Hardware provider not available: " + ex.getMessage());
 			return;
