@@ -13,6 +13,8 @@ public final class HardwareEncryptionProvider extends BaseEnvelopeEncryptionProv
 	private final String keystorePassword;
 	private final boolean createIfMissing;
 	private final String nativeBackend;
+	private final String googleCloudKmsKeyName;
+	private final String googleCloudCredentialsPath;
 	private final HardwareKeyProvider hardwareKeyProvider;
 
 	public HardwareEncryptionProvider() {
@@ -29,6 +31,8 @@ public final class HardwareEncryptionProvider extends BaseEnvelopeEncryptionProv
 		this.keystorePassword = builder.keystorePassword;
 		this.createIfMissing = builder.createIfMissing;
 		this.nativeBackend = builder.nativeBackend;
+		this.googleCloudKmsKeyName = builder.googleCloudKmsKeyName;
+		this.googleCloudCredentialsPath = builder.googleCloudCredentialsPath;
 		
 		HardwareKeyProvider provider = HardwareKeyProviderFactory.create(
 				keySize,
@@ -39,7 +43,9 @@ public final class HardwareEncryptionProvider extends BaseEnvelopeEncryptionProv
 				keystorePath,
 				keystorePassword,
 				createIfMissing,
-				nativeBackend);
+				nativeBackend,
+				googleCloudKmsKeyName,
+				googleCloudCredentialsPath);
 		try {
 			provider.init();
 		} catch (Exception e) {
@@ -86,6 +92,8 @@ public final class HardwareEncryptionProvider extends BaseEnvelopeEncryptionProv
 		private String keystorePassword = "";
 		private boolean createIfMissing = true;
 		private String nativeBackend = "";
+		private String googleCloudKmsKeyName = "";
+		private String googleCloudCredentialsPath = "";
 
 		public Builder setKeySize(int keySize) {
 			this.keySize = keySize;
@@ -129,6 +137,16 @@ public final class HardwareEncryptionProvider extends BaseEnvelopeEncryptionProv
 
 		public Builder setNativeBackend(String nativeBackend) {
 			this.nativeBackend = nativeBackend == null ? "" : nativeBackend;
+			return this;
+		}
+
+		public Builder setGoogleCloudKmsKeyName(String googleCloudKmsKeyName) {
+			this.googleCloudKmsKeyName = googleCloudKmsKeyName == null ? "" : googleCloudKmsKeyName;
+			return this;
+		}
+
+		public Builder setGoogleCloudCredentialsPath(String googleCloudCredentialsPath) {
+			this.googleCloudCredentialsPath = googleCloudCredentialsPath == null ? "" : googleCloudCredentialsPath;
 			return this;
 		}
 

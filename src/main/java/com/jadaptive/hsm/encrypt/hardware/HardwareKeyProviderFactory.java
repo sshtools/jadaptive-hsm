@@ -21,9 +21,15 @@ public final class HardwareKeyProviderFactory {
 			String keystorePath,
 			String keystorePassword,
 			boolean createIfMissing,
-			String nativeBackend) {
+			String nativeBackend,
+			String googleCloudKmsKeyName,
+			String googleCloudCredentialsPath) {
+		if (googleCloudKmsKeyName != null && !googleCloudKmsKeyName.isBlank()) {
+			return new GoogleCloudKmsHardwareKeyProvider(googleCloudKmsKeyName, googleCloudCredentialsPath);
+		}
 		if (nativeBackend != null && !nativeBackend.isBlank()) {
-			return createNativeProvider(keySize, keyLabel, nativeBackend, createIfMissing);
+			return createNativeProvider(keySize, keyLabel, nativeBackend, createIfMissing,
+					googleCloudKmsKeyName, googleCloudCredentialsPath);
 		}
 		if (pkcs11Config != null && !pkcs11Config.isBlank()) {
 			return new Pkcs11HardwareKeyProvider(keySize, keyLabel, pkcs11Config);
@@ -32,13 +38,18 @@ public final class HardwareKeyProviderFactory {
 			return new JcaHardwareKeyProvider(keySize, keyLabel, jcaProvider, keystoreType, keystorePath, keystorePassword,
 					createIfMissing);
 		}
-		return createDefaultNativeProvider(keySize, keyLabel, createIfMissing);
+		return createDefaultNativeProvider(keySize, keyLabel, createIfMissing, googleCloudKmsKeyName,
+				googleCloudCredentialsPath);
 	}
 
 	private static HardwareKeyProvider createNativeProvider(int keySize, String keyLabel, String nativeBackend,
-			boolean createIfMissing) {
+			boolean createIfMissing, String googleCloudKmsKeyName, String googleCloudCredentialsPath) {
 		String backend = nativeBackend.trim().toLowerCase();
 		switch (backend) {
+		case "gcp-kms":
+		case "google-kms":
+		case "google-cloud-kms":
+			return new GoogleCloudKmsHardwareKeyProvider(googleCloudKmsKeyName, googleCloudCredentialsPath);
 		case "ffm-enclave":
 		case "ffm":
 			return new MacFfmSecureEnclaveKeyProvider(keySize, keyLabel);
@@ -60,7 +71,11 @@ public final class HardwareKeyProviderFactory {
 		}
 	}
 
-	private static HardwareKeyProvider createDefaultNativeProvider(int keySize, String keyLabel, boolean createIfMissing) {
+	private static HardwareKeyProvider createDefaultNativeProvider(int keySize, String keyLabel, boolean createIfMissing,
+			String googleCloudKmsKeyName, String googleCloudCredentialsPath) {
+		if (googleCloudKmsKeyName != null && !googleCloudKmsKeyName.isBlank()) {
+			return new GoogleCloudKmsHardwareKeyProvider(googleCloudKmsKeyName, googleCloudCredentialsPath);
+		}
 		if (SystemUtils.IS_OS_WINDOWS) {
 			return new JcaHardwareKeyProvider(keySize, keyLabel, "SunMSCAPI", "Windows-MY", "", "", createIfMissing);
 		}
