@@ -24,8 +24,6 @@
 	<description>Hardware and software encryption providers for Jadaptive.</description>
 
 	<properties>
-		<maven.compiler.target>22</maven.compiler.target>
-		<maven.compiler.source>22</maven.compiler.source>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 		<build.projectProperties>${basedir}/jadaptive.build.properties</build.projectProperties>
@@ -166,6 +164,9 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+				    <release>22</release>
+				</configuration>
 			</plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
